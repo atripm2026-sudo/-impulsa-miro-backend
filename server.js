@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
@@ -66,7 +67,9 @@ app.get('/auth/tiktok/callback', async (req, res) => {
 });
 
 // 2. Métricas + estudio de horario Live (Chile)
-app.get('/api/dashboard', async (req, res) => {
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
   try {
     let stats = { seguidores: 0, meGustaTotales: 0, videosCount: 0 };
     let videos = [];
